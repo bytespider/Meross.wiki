@@ -25,6 +25,7 @@ _**Make sue that your CA Root uses a different Common Name to your server, and t
 
 # Setting up device
 ## Using the supplied utility 
+[Setup Utility](https://github.com/bytespider/Meross/tree/master/bin/src)
 
 Put the device into pairing mode (Yellow/Green alternating) and connect to it's AP. 
 

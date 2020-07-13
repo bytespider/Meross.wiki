@@ -19,9 +19,8 @@ cafile /usr/local/etc/mosquitto/mqtt_ca.pem
 certfile /usr/local/etc/mosquitto/mqtt_server.crt
 keyfile /usr/local/etc/mosquitto/mqtt_server.key
 
-tls_version tlsv1.1
 ```
-_**Make sue that your CA Root uses a different Common Name to your server, and the common name for the server is the server IP address**_
+_**Make sue that your CA Root uses a different Common Name to your server and the common name for the server is the server IP address**_
 
 # Setting up device
 ## Using the supplied utility 

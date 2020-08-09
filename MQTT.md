@@ -2,7 +2,7 @@ MQTT runs TLSv1 on port 2001.
 
 The stock firmware uses username authentication but that's not required for our own servers.
 
-The device publishes to `/appliance/<device uuid>/publish` and subscribes to `/appliance/<device uuid>/subscribe` topics. Further information can be gained by looking through the source code of [https://github.com/albertogeniola/MerossIot/blob/master/meross_iot/supported_devices/power_plugs.py](https://github.com/albertogeniola/MerossIot/blob/master/meross_iot/supported_devices/power_plugs.py)
+The device publishes to `/appliance/<device uuid>/publish` and subscribes to `/appliance/<device uuid>/subscribe` topics. Further information can be gained by looking through the source code of [https://github.com/albertogeniola/MerossIot/blob/0.4.X.X/meross_iot/manager.py](https://github.com/albertogeniola/MerossIot/blob/0.4.X.X/meross_iot/manager.py)
 
 # Set up MQTT server
 Using Mosquitto, this minimal config sets up the server allowing the device to connect

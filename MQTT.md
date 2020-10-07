@@ -30,7 +30,7 @@ Put the device into pairing mode (Yellow/Green alternating) and connect to it's 
 
 From the `bin/src/` directory in the project run `./meross info --gateway 10.0.0.1` where `10.0.0.1` is the ip address Meross device. This will spit out some data. The from field is the MQTT topic you'll need to subscribe to in order to get information from the device later.
 
-Next run `./meross setup --gateway 10.10.10.1 --wifi-ssid myssid --wifi-pass mypass --mqtt 192.168.0.2:8883` where `10.0.0.1` is the IP address of the Meross device, `myssid` and `mypass` are the wifi credentials you'd like the device to connect to and `192.168.0.2:8883` is the MQTT server url in the form of hostname:port, you can repeat the `--mqtt` flag, but only the first 2 server will be configured on the device.
+Next run `./meross setup --gateway 10.10.10.1 --wifi-ssid myssid --wifi-pass mypass --mqtt 192.168.0.2:8883` where `10.0.0.1` is the IP address of the Meross device, `myssid` and `mypass` are the wifi credentials you'd like the device to connect to and `192.168.0.2:8883` is the MQTT server url in the form of hostname:port, you can repeat the `--mqtt` flag, but only the first 2 server will be configured on the device. If you don't pass an MQTT port number, the utility defaults to 8883.
 
 With any luck the device will turn off, flash green and you should see the light become solid and a successful connection in your Mosquitto logs.
 

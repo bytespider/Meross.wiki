@@ -26,8 +26,8 @@ Using Mosquitto, this minimal config sets up the server allowing the device to c
 ```nginx
 port 8883
 
+allow_anonymous true
 require_certificate false
-use_identity_as_username false
 
 # replace with your CA Root
 cafile ../certs/ca.crt
@@ -36,9 +36,38 @@ cafile ../certs/ca.crt
 certfile ../certs/server.crt
 keyfile ../certs/server.key
 ```
-_**Make sue that your CA Root uses a different Common Name to your server and the common name for the server is the server IP address**_
+_**Make sure that your CA Root uses a different Common Name to your server and the common name for the server is the server IP address**_
 
-# Setting up device
+## Using authenticated users
+```nginx
+port 8883
+
+allow_anonymous true
+require_certificate false
+use_username_as_clientid true
+
+# replace with your CA Root
+cafile ../certs/ca.crt
+
+# replace with your server certificate and key paths
+certfile ../certs/server.crt
+keyfile ../certs/server.key
+
+auth_plugin /usr/local/opt/mosquitto/share/auth-plug.so
+
+auth_opt_backends mysql
+auth_opt_host 127.0.0.1
+auth_opt_port 3306
+auth_opt_dbname dbmqtt
+auth_opt_user my_db_user
+auth_opt_pass my_db_password
+auth_opt_userquery SELECT password FROM users WHERE username = '%s'
+auth_opt_aclquery SELECT topic FROM acls WHERE (username = '%s') AND (rw >= %d)
+```
+
+You can find my version of mosquitto-auth-plug here [https://github.com/bytespider/mosquitto-auth-plug/tree/bugfix/fix-build](https://github.com/bytespider/mosquitto-auth-plug/tree/bugfix/fix-build)
+
+# Setting up the device
 ## Using the supplied utility 
 [Setup Utility](https://github.com/bytespider/Meross/tree/master/bin/src)
 

@@ -3,25 +3,28 @@ The stock firmware uses username authentication but that's not required for our 
 The device publishes to `/appliance/<device uuid>/publish` and subscribes to `/appliance/<device uuid>/subscribe` topics. Further information can be gained by looking through the source code of [https://github.com/albertogeniola/MerossIot/blob/0.4.X.X/meross_iot/manager.py](https://github.com/albertogeniola/MerossIot/blob/0.4.X.X/meross_iot/manager.py)
 
 # Set up the Certificates
-**Create the Certificate Authority**
+_**Make sure that your CA Root uses a different Common Name to your server and the common name for the server is the server IP address**_
+
+##Create the Certificate Authority
 ```sh
 openssl genrsa -des3 -out ca.key 2048
 openssl req -new -x509 -days 1826 -key ca.key -out ca.crt
 ```
 
-**Create the certificate signing request.**
+##Create the certificate signing request.
 It's important when asked for the FQDN in these next step to use the IP or domain name of the machine your MQTT instance is on. 
 ```sh
 openssl genrsa -out server.key 2048
 openssl req -new -out server.csr -key server.key
 ```
 
-**Create the final certificate**
+##Create the final certificate
 ```sh
 openssl x509 -req -in server.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out server.crt -days 360
 ```
 
 # Set up MQTT server
+## Minimal unauthenticated
 Using Mosquitto, this minimal config sets up the server allowing the device to connect
 ```nginx
 port 8883
@@ -36,9 +39,8 @@ cafile ../certs/ca.crt
 certfile ../certs/server.crt
 keyfile ../certs/server.key
 ```
-_**Make sure that your CA Root uses a different Common Name to your server and the common name for the server is the server IP address**_
 
-## Using authenticated users
+## Authenticated users
 ```nginx
 port 8883
 

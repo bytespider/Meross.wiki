@@ -72,6 +72,7 @@ You can find my version of mosquitto-auth-plug here [https://github.com/bytespid
 ### Device credentials
 Username: `{device_mac_address}`  
 Password: `{user}_ + md5({device_mac_address}{key})`
+
 `user` is the string you provided with `--user` and `key` is the strig you provided with `--key` on setup.
 
 # Setting up the device

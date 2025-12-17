@@ -67,7 +67,7 @@ auth_opt_userquery SELECT password FROM users WHERE username = '%s'
 auth_opt_aclquery SELECT topic FROM acls WHERE (username = '%s') AND (rw >= %d)
 ```
 
-You can find my version of mosquitto-auth-plug here [https://github.com/bytespider/mosquitto-auth-plug/tree/bugfix/fix-build](https://github.com/bytespider/mosquitto-auth-plug/tree/bugfix/fix-build)
+You can find my version of mosquitto-auth-plug here [https://github.com/bytespider/mosquitto-auth-plug](https://github.com/bytespider/mosquitto-auth-plug)
 
 ### Device credentials
 Username: `{device_mac_address}`  
@@ -77,7 +77,7 @@ Password: `{user}_ + md5({device_mac_address}{key})`
 
 # Setting up the device
 ## Using the supplied utility 
-[Setup Utility](https://github.com/bytespider/Meross/tree/master/bin/src)
+[Setup Utility](https://github.com/bytespider/Meross)
 
 Put the device into pairing mode (Yellow/Green alternating) and connect to it's AP. 
 
